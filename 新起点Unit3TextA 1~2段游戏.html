@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>苏州高博职业学院 - 新起点 Unit 3 Text A 1~2段游戏 - Virus Adventure</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #f5576c 75%, #4facfe 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 10px;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 15px;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .header h1 {
+            color: #FFD700;
+            font-size: 2em;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .header p {
+            color: #FFD700;
+            font-size: 1em;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        .game-container {
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .name-input-container {
+            margin-bottom: 20px;
+        }
+
+        .name-input-container input {
+            padding: 12px 20px;
+            font-size: 1.1em;
+            border: 2px solid #FFD700;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            text-align: center;
+            width: 100%;
+            max-width: 300px;
+        }
+
+        .name-input-container input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .round-info {
+            background: rgba(255, 215, 0, 0.2);
+            border: 2px solid #FFD700;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+
+        .player-info {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .player-name {
+            color: #FFD700;
+            font-size: 1.3em;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .round-status {
+            text-align: center;
+            margin-bottom: 8px;
+            color: #FFD700;
+        }
+
+        .progress-info {
+            text-align: center;
+            color: #4CAF50;
+            font-size: 1em;
+        }
+
+        .timer-container {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .timer {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #4CAF50;
+            margin-bottom: 8px;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .start-btn {
+            padding: 12px 30px;
+            font-size: 1.2em;
+            background: #2196F3;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(33, 150, 243, 0.3);
+        }
+
+        .start-btn:hover {
+            background: #1976D2;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(33, 150, 243, 0.4);
+        }
+
+        .start-btn:disabled {
+            background: #666;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .chinese-word {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #FFD700;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .option {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 15px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-height: 60px;
+        }
+
+        .option:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: #FFD700;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .option.correct {
+            background: rgba(76, 175, 80, 0.3);
+            border-color: #4CAF50;
+            color: #4CAF50;
+        }
+
+        .option.incorrect {
+            background: rgba(244, 67, 54, 0.3);
+            border-color: #F44336;
+            color: #F44336;
+        }
+
+        .option-icon {
+            width: 30px;
+            height: 30px;
+            background: url('https://youke1.picui.cn/s1/2025/10/16/68f08cd184753.png') center/contain no-repeat;
+            flex-shrink: 0;
+        }
+
+        .option-text {
+            font-size: 1.1em;
+            font-weight: bold;
+            flex: 1;
+        }
+
+        .feedback {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+
+        .feedback.correct {
+            background: rgba(76, 175, 80, 0.2);
+            color: #4CAF50;
+            border: 2px solid #4CAF50;
+        }
+
+        .feedback.incorrect {
+            background: rgba(244, 67, 54, 0.2);
+            color: #F44336;
+            border: 2px solid #F44336;
+        }
+
+        .score-display {
+            background: rgba(255, 215, 0, 0.2);
+            border: 2px solid #FFD700;
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .score-display h2 {
+            color: #FFD700;
+            margin-bottom: 15px;
+        }
+
+        .score-display p {
+            margin: 8px 0;
+            font-size: 1.1em;
+        }
+
+        /* 闪卡样式 */
+        .flashcard-container {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .flashcard {
+            width: 300px;
+            height: 200px;
+            margin: 0 auto 20px;
+            perspective: 1000px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .flashcard-front, .flashcard-back {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.6s;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .flashcard-front {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            transform: rotateY(0deg);
+        }
+
+        .flashcard-back {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            color: white;
+            transform: rotateY(180deg);
+        }
+
+        .flashcard.flipped .flashcard-front {
+            transform: rotateY(-180deg);
+        }
+
+        .flashcard.flipped .flashcard-back {
+            transform: rotateY(0deg);
+        }
+
+        .flashcard h3 {
+            font-size: 2em;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .flashcard-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .flashcard-btn {
+            padding: 10px 20px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background 0.3s;
+        }
+
+        .flashcard-btn:hover {
+            background: #45a049;
+        }
+
+        .flashcard-progress {
+            color: #FFD700;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+
+        .flashcard-hint {
+            margin-top: 10px;
+            color: #FFD700;
+            font-size: 1em;
+            font-style: italic;
+        }
+
+        .flashcard-requirement {
+            margin-top: 15px;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            border: 2px solid #FFD700;
+        }
+
+        .flashcard-requirement p {
+            color: #FFD700;
+            font-size: 0.9em;
+            margin: 5px 0;
+            text-align: center;
+        }
+
+        .flashcard-btn:disabled {
+            background: #666;
+            color: #999;
+            cursor: not-allowed;
+        }
+
+        /* 拼写游戏样式 */
+        .spelling-container {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .spelling-instruction {
+            margin-bottom: 20px;
+            color: #FFD700;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+
+        .spelling-blank {
+            color: #FFD700;
+            font-size: 1.5em;
+            font-weight: bold;
+            letter-spacing: 0.2em;
+            margin: 0 5px;
+        }
+
+        .spelling-input-container {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .spelling-input-container input {
+            padding: 12px 20px;
+            font-size: 1.2em;
+            border: 2px solid #FFD700;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            text-align: center;
+            width: 300px;
+            max-width: 100%;
+        }
+
+        .spelling-input-container input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .spelling-input-container input:focus {
+            outline: none;
+            border-color: #4CAF50;
+            box-shadow: 0 0 10px rgba(76, 175, 80, 0.3);
+        }
+
+        .spelling-btn {
+            padding: 12px 20px;
+            font-size: 1.1em;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .spelling-btn:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+        }
+
+        .spelling-hint {
+            color: #FFD700;
+            font-size: 1em;
+            min-height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+
+        @media (max-width: 768px) {
+            body {
+                padding: 5px;
+            }
+
+            .game-container {
+                padding: 15px;
+            }
+
+            .chinese-word {
+                font-size: 2em;
+                min-height: 60px;
+            }
+
+            .options-container {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .option {
+                padding: 12px;
+                min-height: 50px;
+            }
+
+            .option-text {
+                font-size: 1em;
+            }
+
+            .flashcard {
+                width: 280px;
+                height: 180px;
+            }
+
+            .flashcard h3 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>苏州高博职业学院 - 新起点 Unit 3 Text A 1~2段游戏</h1>
+        <p>Virus Adventure - 病毒大冒险</p>
+    </div>
+
+    <div class="game-container" id="gameContainer">
+        <div class="name-input-container">
+            <input type="text" id="playerName" placeholder="请输入你的姓名" maxlength="20">
+            <button class="start-btn" onclick="startGameSetup()">开始游戏</button>
+        </div>
+
+        <div class="round-info" id="roundInfo" style="display: none;">
+            <div class="player-info">
+                <span class="player-name" id="playerNameDisplay">玩家</span>
+            </div>
+            <div class="round-status">
+                关卡 <span id="currentRound">1</span> - 得分: <span id="currentScore">0</span>
+            </div>
+            <div class="progress-info" id="progressInfo">
+                进度: <span id="currentProgress">0</span> / <span id="totalQuestions">25</span>
+            </div>
+        </div>
+
+        <div class="timer-container" id="timerContainer" style="display: none;">
+            <div class="timer" id="timer">00:00</div>
+        </div>
+
+        <div class="chinese-word" id="chineseWord">准备开始词汇复习</div>
+
+        <!-- 闪卡复习区域 -->
+        <div class="flashcard-container" id="flashcardContainer" style="display: none;">
+            <div class="flashcard" id="flashcard" onclick="toggleFlashcard()">
+                <div class="flashcard-front" id="flashcardFront">
+                    <h3 id="flashcardWord">virus</h3>
+                </div>
+                <div class="flashcard-back" id="flashcardBack">
+                    <h3 id="flashcardMeaning">n.病毒</h3>
+                </div>
+            </div>
+            <div class="flashcard-controls">
+                <button class="flashcard-btn" onclick="nextFlashcard()">下一个</button>
+                <button class="flashcard-btn" id="startGameBtn" onclick="startGame()" disabled>完成复习后开始游戏</button>
+            </div>
+            <div class="flashcard-progress">
+                <span id="flashcardProgress">1 / 25</span>
+            </div>
+            <div class="flashcard-hint">
+                <p>点击卡片翻转查看中文意思</p>
+            </div>
+            <div class="flashcard-requirement" id="flashcardRequirement">
+                <p>📚 请完成所有词汇复习后才能开始游戏</p>
+                <p>💡 建议：点击每个词汇查看中文意思，加深记忆</p>
+            </div>
+        </div>
+
+        <div class="options-container" id="optionsContainer" style="display: none;">
+            <div class="option" id="option0" onclick="selectOption(0)">
+                <div class="option-icon"></div>
+                <div class="option-text" id="optionText0">Option 1</div>
+            </div>
+            <div class="option" id="option1" onclick="selectOption(1)">
+                <div class="option-icon"></div>
+                <div class="option-text" id="optionText1">Option 2</div>
+            </div>
+            <div class="option" id="option2" onclick="selectOption(2)">
+                <div class="option-icon"></div>
+                <div class="option-text" id="optionText2">Option 3</div>
+            </div>
+            <div class="option" id="option3" onclick="selectOption(3)">
+                <div class="option-icon"></div>
+                <div class="option-text" id="optionText3">Option 4</div>
+            </div>
+        </div>
+
+        <!-- 拼写游戏区域 -->
+        <div class="spelling-container" id="spellingContainer" style="display: none;">
+            <div class="spelling-instruction">
+                请根据中文意思拼写英文单词
+            </div>
+            <div class="spelling-input-container">
+                <input type="text" id="spellingInput" placeholder="请输入英文单词" autocomplete="off" spellcheck="false">
+                <button class="spelling-btn" onclick="checkSpelling()">检查</button>
+            </div>
+            <div class="spelling-hint" id="spellingHint"></div>
+        </div>
+
+        <div class="controls">
+            <button class="start-btn" id="startBtn" onclick="handleStartButton()" disabled>开始复习</button>
+        </div>
+
+        <div class="feedback" id="feedback"></div>
+        <div class="score-display" id="scoreDisplay" style="display: none;"></div>
+    </div>
+
+    <script>
+        // 基于图片内容的词汇数据
+        const vocabulary = [
+            {word: "virus", meaning: "n.病毒"},
+            {word: "infect", meaning: "v.感染，传染"},
+            {word: "elementary school", meaning: "n.小学"},
+            {word: "desktop", meaning: "n.桌面"},
+            {word: "finger", meaning: "n.手指"},
+            {word: "wash hands", meaning: "v.洗手"},
+            {word: "soap", meaning: "n.肥皂"},
+            {word: "sink", meaning: "n.水槽"},
+            {word: "mucus", meaning: "n.粘液"},
+            {word: "sneeze", meaning: "v.打喷嚏"},
+            {word: "tissue", meaning: "n.纸巾"},
+            {word: "common cold", meaning: "n.感冒"},
+            {word: "difficult", meaning: "adj.困难的"},
+            {word: "wait", meaning: "v.等待"},
+            {word: "jump", meaning: "v.跳"},
+            {word: "touch", meaning: "v.触摸"},
+            {word: "caught", meaning: "v.抓住（过去式）"},
+            {word: "talking", meaning: "v.说话（现在分词）"},
+            {word: "quickly", meaning: "adv.快速地"},
+            {word: "gave", meaning: "v.给（过去式）"},
+            {word: "imagined", meaning: "v.想象（过去式）"},
+            {word: "harder", meaning: "adj.更困难的"},
+            {word: "than", meaning: "prep.比"},
+            {word: "for example", meaning: "例如"},
+            {word: "throughout", meaning: "prep.遍及，贯穿"},
+            {word: "unfortunately", meaning: "adv.不幸地"},
+            {word: "instead", meaning: "adv.相反，代替"}
+        ];
+
+        // 初中英语干扰词汇
+        const distractors = [
+            "apple", "book", "cat", "dog", "elephant", "fish", "green", "house", "ice", "jump",
+            "kite", "lion", "moon", "nice", "orange", "pen", "queen", "red", "sun", "tree",
+            "umbrella", "violin", "water", "yellow", "zoo", "big", "small", "happy", "sad",
+            "good", "bad", "hot", "cold", "fast", "slow", "new", "old", "young", "tall",
+            "short", "long", "wide", "narrow", "thick", "thin", "heavy", "light", "strong",
+            "weak", "clean", "dirty", "full", "empty", "open", "close", "start", "stop",
+            "begin", "end", "first", "last", "early", "late", "morning", "afternoon", "evening",
+            "night", "today", "yesterday", "tomorrow", "week", "month", "year", "time", "hour",
+            "minute", "second", "day", "weekend", "holiday", "vacation", "trip", "journey",
+            "travel", "visit", "meet", "see", "look", "watch", "listen", "hear", "speak",
+            "talk", "say", "tell", "ask", "answer", "question", "problem", "solution", "help",
+            "work", "study", "learn", "teach", "know", "understand", "remember", "forget",
+            "think", "believe", "hope", "wish", "want", "need", "like", "love", "hate",
+            "enjoy", "prefer", "choose", "decide", "try", "attempt", "succeed", "fail",
+            "win", "lose", "play", "game", "sport", "exercise", "run", "walk", "swim",
+            "fly", "drive", "ride", "sit", "stand", "lie", "sleep", "wake", "eat", "drink",
+            "cook", "buy", "sell", "pay", "cost", "spend", "save", "earn", "money", "price",
+            "cheap", "expensive", "free", "busy", "free", "easy", "hard", "simple", "complex",
+            "important", "necessary", "possible", "impossible", "true", "false", "right", "wrong",
+            "correct", "incorrect", "same", "different", "similar", "opposite", "equal", "unequal",
+            "more", "less", "most", "least", "better", "worse", "best", "worst", "much", "many",
+            "few", "little", "some", "any", "all", "none", "every", "each", "both", "either",
+            "neither", "other", "another", "same", "different", "new", "old", "young", "ancient",
+            "modern", "future", "past", "present", "now", "then", "here", "there", "where", "when",
+            "why", "how", "what", "who", "which", "whose", "whom", "this", "that", "these", "those",
+            "my", "your", "his", "her", "its", "our", "their", "mine", "yours", "hers", "ours", "theirs",
+            "me", "you", "him", "her", "us", "them", "myself", "yourself", "himself", "herself",
+            "ourselves", "yourselves", "themselves", "I", "you", "he", "she", "it", "we", "they",
+            "am", "is", "are", "was", "were", "be", "been", "being", "have", "has", "had", "having",
+            "do", "does", "did", "doing", "will", "would", "can", "could", "may", "might", "must",
+            "should", "shall", "ought", "need", "dare", "used", "go", "come", "get", "give", "take",
+            "make", "find", "look", "see", "hear", "listen", "speak", "talk", "say", "tell", "ask",
+            "answer", "know", "think", "believe", "hope", "wish", "want", "like", "love", "hate",
+            "enjoy", "prefer", "choose", "decide", "try", "help", "work", "play", "study", "learn",
+            "teach", "read", "write", "draw", "paint", "sing", "dance", "run", "walk", "swim", "fly",
+            "drive", "ride", "sit", "stand", "lie", "sleep", "wake", "eat", "drink", "cook", "buy",
+            "sell", "pay", "cost", "spend", "save", "earn", "win", "lose", "start", "stop", "begin",
+            "end", "finish", "complete", "continue", "keep", "stay", "leave", "arrive", "depart",
+            "return", "go back", "come back", "move", "change", "turn", "become", "grow", "develop",
+            "improve", "increase", "decrease", "rise", "fall", "up", "down", "high", "low", "top",
+            "bottom", "front", "back", "left", "right", "center", "middle", "side", "corner", "edge",
+            "inside", "outside", "over", "under", "above", "below", "between", "among", "through",
+            "across", "around", "near", "far", "close", "distant", "here", "there", "everywhere",
+            "nowhere", "somewhere", "anywhere", "home", "house", "building", "room", "door", "window",
+            "wall", "floor", "ceiling", "roof", "garden", "yard", "street", "road", "bridge", "tunnel",
+            "building", "tower", "castle", "palace", "church", "temple", "mosque", "synagogue",
+            "airport", "station", "bus stop", "taxi", "car", "truck", "bus", "train", "plane", "ship",
+            "boat", "bicycle", "motorcycle", "truck", "van", "ambulance", "fire truck", "police car", "taxi", "bus"
+        ];
+
+        // 游戏状态变量
+        let playerName = '';
+        let currentRound = 1;
+        let currentScore = 0;
+        let questionsPerRound = 25; // 所有词汇在一轮中完成
+        let totalRounds = 2; // 两轮游戏：第一轮选择题，第二轮拼写题
+        let currentQuestion = 0;
+        let correctAnswers = 0;
+        let timer;
+        let gameActive = false;
+        let roundWords = [];
+        let usedWords = new Set();
+        let gameStartTime = 0;
+        let gameTime = 0;
+        let flashcardIndex = 0;
+        let isFlashcardMode = true;
+        let flashcardCompleted = false;
+        let isSpellingMode = false;
+        let currentSpellingWord = null;
+        let round1Score = 0;
+        let round2Score = 0;
+
+        // DOM元素
+        const gameContainer = document.getElementById('gameContainer');
+        const chineseWord = document.getElementById('chineseWord');
+        const optionsContainer = document.getElementById('optionsContainer');
+        const timerContainer = document.getElementById('timerContainer');
+        const timerDisplay = document.getElementById('timer');
+        const roundInfo = document.getElementById('roundInfo');
+        const currentRoundSpan = document.getElementById('currentRound');
+        const currentScoreSpan = document.getElementById('currentScore');
+        const startBtn = document.getElementById('startBtn');
+        const feedback = document.getElementById('feedback');
+        const scoreDisplay = document.getElementById('scoreDisplay');
+        const flashcardContainer = document.getElementById('flashcardContainer');
+        const flashcardWord = document.getElementById('flashcardWord');
+        const flashcardMeaning = document.getElementById('flashcardMeaning');
+        const flashcardFront = document.getElementById('flashcardFront');
+        const flashcardBack = document.getElementById('flashcardBack');
+        const flashcardProgress = document.getElementById('flashcardProgress');
+        const spellingContainer = document.getElementById('spellingContainer');
+        const spellingInput = document.getElementById('spellingInput');
+        const spellingHint = document.getElementById('spellingHint');
+        const playerNameDisplay = document.getElementById('playerNameDisplay');
+        const currentProgress = document.getElementById('currentProgress');
+        const totalQuestions = document.getElementById('totalQuestions');
+
+        // 语音合成API配置
+        const TTS_API_KEY = 'mhKE8w5hAG922PI4su4gois3';
+        const TTS_SECRET_KEY = 'IHUbzdlGYX3ooOXEjQF8s2lFqWQghban';
+        const TTS_API_URL = 'https://api.xfyun.cn/v1/service/v1/tts';
+
+        // 初始化游戏
+        function startGameSetup() {
+            playerName = document.getElementById('playerName').value.trim();
+            if (!playerName) {
+                alert('请输入你的姓名！');
+                return;
+            }
+
+            document.querySelector('.name-input-container').style.display = 'none';
+            gameContainer.style.display = 'block';
+            roundInfo.style.display = 'block';
+
+            // 设置玩家姓名显示
+            playerNameDisplay.textContent = playerName;
+            totalQuestions.textContent = vocabulary.length;
+
+            // 开始闪卡复习
+            startFlashcardReview();
+        }
+
+        // 开始闪卡复习
+        function startFlashcardReview() {
+            flashcardIndex = 0;
+            isFlashcardMode = true;
+            flashcardContainer.style.display = 'block';
+            optionsContainer.style.display = 'none';
+            timerContainer.style.display = 'none';
+            
+            showFlashcard();
+        }
+
+        // 显示当前闪卡
+        function showFlashcard() {
+            if (flashcardIndex < vocabulary.length) {
+                const word = vocabulary[flashcardIndex];
+                flashcardWord.textContent = word.word;
+                flashcardMeaning.textContent = word.meaning;
+                flashcardProgress.textContent = `${flashcardIndex + 1} / ${vocabulary.length}`;
+                
+                // 重置闪卡状态为正面
+                const flashcard = document.getElementById('flashcard');
+                flashcard.classList.remove('flipped');
+            }
+        }
+
+        // 切换闪卡翻转状态
+        function toggleFlashcard() {
+            const flashcard = document.getElementById('flashcard');
+            flashcard.classList.toggle('flipped');
+        }
+
+        // 下一个闪卡
+        function nextFlashcard() {
+            flashcardIndex++;
+            if (flashcardIndex < vocabulary.length) {
+                showFlashcard();
+            } else {
+                // 闪卡复习完成，启用游戏按钮
+                flashcardCompleted = true;
+                const startGameBtn = document.getElementById('startGameBtn');
+                startGameBtn.disabled = false;
+                startGameBtn.textContent = '开始游戏';
+                startGameBtn.style.background = '#4CAF50';
+                startGameBtn.style.color = 'white';
+                
+                // 更新提示信息
+                const requirement = document.getElementById('flashcardRequirement');
+                requirement.innerHTML = '<p>✅ 复习完成！现在可以开始游戏了</p>';
+                requirement.style.borderColor = '#4CAF50';
+            }
+        }
+
+        // 开始游戏
+        function startGame() {
+            // 检查是否完成复习
+            if (!flashcardCompleted) {
+                alert('请先完成所有词汇复习！');
+                return;
+            }
+            
+            isFlashcardMode = false;
+            flashcardContainer.style.display = 'none';
+            
+            // 开始计时
+            gameStartTime = Date.now();
+            startGameTimer();
+            
+            // 初始化游戏
+            currentQuestion = 0;
+            correctAnswers = 0;
+            roundWords = [...vocabulary]; // 使用所有词汇
+            usedWords.clear();
+            gameActive = true; // 设置游戏为活跃状态
+
+            currentRoundSpan.textContent = currentRound;
+            currentScoreSpan.textContent = currentScore;
+
+            // 根据轮次选择游戏模式
+            if (currentRound === 1) {
+                // 第一轮：选择题
+                isSpellingMode = false;
+                optionsContainer.style.display = 'grid';
+                spellingContainer.style.display = 'none';
+                showQuestion();
+            } else {
+                // 第二轮：拼写题
+                isSpellingMode = true;
+                optionsContainer.style.display = 'none';
+                spellingContainer.style.display = 'block';
+                showSpellingQuestion();
+            }
+            
+            timerContainer.style.display = 'block';
+        }
+
+        // 游戏计时器
+        function startGameTimer() {
+            timer = setInterval(() => {
+                gameTime = Math.floor((Date.now() - gameStartTime) / 1000);
+                const minutes = Math.floor(gameTime / 60);
+                const seconds = gameTime % 60;
+                timerDisplay.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            }, 1000);
+        }
+
+        // 选择随机词汇
+        function selectRandomWords() {
+            let selectedWords = [];
+            let attempts = 0;
+
+            while (selectedWords.length < questionsPerRound && attempts < 1000) {
+                const randomIndex = Math.floor(Math.random() * vocabulary.length);
+                const word = vocabulary[randomIndex];
+
+                if (!usedWords.has(word.word)) {
+                    selectedWords.push(word);
+                    usedWords.add(word.word);
+                    attempts = 0;
+                } else {
+                    attempts++;
+                }
+            }
+
+            return selectedWords;
+        }
+
+        // 开始游戏回合
+        function startRound() {
+            if (currentQuestion >= questionsPerRound) {
+                endRound();
+                return;
+            }
+
+            gameActive = true;
+            startBtn.disabled = true;
+            startBtn.style.display = 'block';
+            timerContainer.style.display = 'block';
+
+            // 根据轮次选择游戏模式
+            if (currentRound === 1) {
+                // 第一轮：选择题
+                isSpellingMode = false;
+                optionsContainer.style.display = 'grid';
+                spellingContainer.style.display = 'none';
+                showQuestion();
+            } else {
+                // 第二轮：拼写题
+                isSpellingMode = true;
+                optionsContainer.style.display = 'none';
+                spellingContainer.style.display = 'block';
+                showSpellingQuestion();
+            }
+        }
+
+        // 显示题目
+        function showQuestion() {
+            const currentWord = roundWords[currentQuestion];
+            chineseWord.textContent = currentWord.meaning;
+
+            const options = generateOptions(currentWord);
+            const shuffledOptions = shuffleArray(options);
+
+            for (let i = 0; i < 4; i++) {
+                const optionElement = document.getElementById(`option${i}`);
+                const optionText = document.getElementById(`optionText${i}`);
+
+                optionText.textContent = shuffledOptions[i].word;
+                optionElement.className = 'option';
+                optionElement.style.pointerEvents = 'auto';
+
+                optionElement.onmouseenter = () => speakWord(shuffledOptions[i].word);
+                optionElement.onmouseleave = () => stopSpeaking();
+            }
+
+            // 更新进度显示
+            updateProgress();
+            optionsContainer.style.display = 'grid';
+        }
+
+        // 生成选项
+        function generateOptions(correctWord) {
+            const options = [correctWord];
+            const usedDistractors = new Set([correctWord.word]);
+
+            while (options.length < 4) {
+                const randomIndex = Math.floor(Math.random() * distractors.length);
+                const distractor = distractors[randomIndex];
+
+                if (!usedDistractors.has(distractor)) {
+                    options.push({word: distractor, meaning: ''});
+                    usedDistractors.add(distractor);
+                }
+            }
+
+            return options;
+        }
+
+        // 选择答案
+        function selectOption(optionIndex) {
+            console.log('selectOption called with index:', optionIndex);
+            console.log('gameActive:', gameActive);
+            
+            if (!gameActive) {
+                console.log('Game not active, returning');
+                return;
+            }
+
+            gameActive = false;
+
+            const currentWord = roundWords[currentQuestion];
+            const selectedOption = document.getElementById(`option${optionIndex}`);
+            const selectedText = document.getElementById(`optionText${optionIndex}`).textContent;
+
+            console.log('Current word:', currentWord.word);
+            console.log('Selected text:', selectedText);
+
+            if (selectedText === currentWord.word) {
+                correctAnswers++;
+                currentScore += 10;
+                selectedOption.classList.add('correct');
+                showFeedback('正确！🎉', 'correct');
+                playCorrectSound();
+            } else {
+                selectedOption.classList.add('incorrect');
+                for (let i = 0; i < 4; i++) {
+                    const optionText = document.getElementById(`optionText${i}`).textContent;
+                    if (optionText === currentWord.word) {
+                        document.getElementById(`option${i}`).classList.add('correct');
+                        break;
+                    }
+                }
+                showFeedback('错误！❌', 'incorrect');
+                playIncorrectSound();
+            }
+
+            currentScoreSpan.textContent = currentScore;
+
+            setTimeout(() => {
+                nextQuestion();
+            }, 1500);
+        }
+
+        // 显示拼写题目
+        function showSpellingQuestion() {
+            if (currentQuestion >= questionsPerRound) {
+                endRound();
+                return;
+            }
+
+            currentSpellingWord = roundWords[currentQuestion];
+            
+            // 创建填空形式的题目
+            const wordLength = currentSpellingWord.word.length;
+            const blanks = '_'.repeat(wordLength);
+            chineseWord.textContent = `${currentSpellingWord.meaning} → ${blanks}`;
+            
+            spellingInput.value = '';
+            spellingHint.textContent = `提示：单词有 ${wordLength} 个字母`;
+            spellingInput.focus();
+            
+            // 更新进度显示
+            updateProgress();
+        }
+
+        // 更新进度显示
+        function updateProgress() {
+            currentProgress.textContent = currentQuestion + 1;
+        }
+
+        // 检查拼写
+        function checkSpelling() {
+            if (!gameActive) return;
+
+            const userInput = spellingInput.value.trim().toLowerCase();
+            const correctWord = currentSpellingWord.word.toLowerCase();
+
+            if (userInput === correctWord) {
+                correctAnswers++;
+                currentScore += 10;
+                spellingHint.textContent = '正确！🎉';
+                spellingHint.style.color = '#4CAF50';
+                
+                // 显示正确答案的填空形式
+                const wordLength = currentSpellingWord.word.length;
+                const blanks = '_'.repeat(wordLength);
+                chineseWord.textContent = `${currentSpellingWord.meaning} → ${currentSpellingWord.word}`;
+                
+                playCorrectSound();
+            } else {
+                spellingHint.textContent = `错误！正确答案是：${currentSpellingWord.word}`;
+                spellingHint.style.color = '#F44336';
+                
+                // 显示正确答案的填空形式
+                const wordLength = currentSpellingWord.word.length;
+                const blanks = '_'.repeat(wordLength);
+                chineseWord.textContent = `${currentSpellingWord.meaning} → ${currentSpellingWord.word}`;
+                
+                playIncorrectSound();
+            }
+
+            currentScoreSpan.textContent = currentScore;
+            gameActive = false;
+
+            setTimeout(() => {
+                nextSpellingQuestion();
+            }, 2500);
+        }
+
+        // 下一道拼写题
+        function nextSpellingQuestion() {
+            currentQuestion++;
+
+            if (currentQuestion >= questionsPerRound) {
+                endRound();
+            } else {
+                chineseWord.classList.add('word-card');
+
+                setTimeout(() => {
+                    chineseWord.classList.remove('word-card');
+                    showSpellingQuestion();
+                    gameActive = true;
+                }, 500);
+            }
+        }
+
+        // 下一题
+        function nextQuestion() {
+            currentQuestion++;
+
+            if (currentQuestion >= questionsPerRound) {
+                endRound();
+            } else {
+                chineseWord.classList.add('word-card');
+
+                setTimeout(() => {
+                    chineseWord.classList.remove('word-card');
+                    if (isSpellingMode) {
+                        showSpellingQuestion();
+                    } else {
+                        showQuestion();
+                    }
+                    gameActive = true;
+                }, 500);
+            }
+        }
+
+        // 结束游戏
+        function endRound() {
+            clearInterval(timer);
+            optionsContainer.style.display = 'none';
+            spellingContainer.style.display = 'none';
+            timerContainer.style.display = 'none';
+
+            const questionsAnswered = currentQuestion;
+            const accuracy = questionsAnswered > 0 ? Math.round((correctAnswers / questionsAnswered) * 100) : 0;
+            const finalTime = Math.floor((Date.now() - gameStartTime) / 1000);
+            const minutes = Math.floor(finalTime / 60);
+            const seconds = finalTime % 60;
+
+            // 保存当前轮次得分
+            if (currentRound === 1) {
+                round1Score = correctAnswers;
+            } else {
+                round2Score = correctAnswers;
+            }
+
+            if (currentRound < totalRounds) {
+                // 还有下一轮
+                const roundType = currentRound === 1 ? '选择题' : '拼写题';
+                scoreDisplay.innerHTML = `
+                    <h2>第${currentRound}轮完成！</h2>
+                    <p><strong>${playerName}</strong></p>
+                    <p>游戏类型: ${roundType}</p>
+                    <p>用时: ${minutes}分${seconds}秒</p>
+                    <p>答题数: ${questionsAnswered}</p>
+                    <p>得分: ${correctAnswers}/${questionsAnswered}</p>
+                    <p>准确率: ${accuracy}%</p>
+                    <p>当前总分: ${currentScore}</p>
+                `;
+                scoreDisplay.style.display = 'block';
+
+                chineseWord.textContent = `第${currentRound}轮完成！点击开始下一轮`;
+                startBtn.textContent = '开始下一轮';
+                startBtn.disabled = false;
+                startBtn.style.display = 'block';
+                
+                // 准备下一轮
+                currentRound++;
+                currentQuestion = 0;
+                correctAnswers = 0;
+            } else {
+                // 所有轮次完成
+                scoreDisplay.innerHTML = `
+                    <h2>游戏完成！</h2>
+                    <p><strong>${playerName}</strong></p>
+                    <p>总用时: ${minutes}分${seconds}秒</p>
+                    <p>第一轮（选择题）得分: ${round1Score}/25</p>
+                    <p>第二轮（拼写题）得分: ${round2Score}/25</p>
+                    <p>总得分: ${round1Score + round2Score}/50</p>
+                    <p>准确率: ${Math.round(((round1Score + round2Score) / 50) * 100)}%</p>
+                `;
+                scoreDisplay.style.display = 'block';
+
+                chineseWord.textContent = `恭喜 ${playerName}！游戏完成！最终得分: ${round1Score + round2Score}`;
+                startBtn.textContent = '游戏完成！';
+                startBtn.disabled = true;
+                startBtn.style.display = 'block';
+            }
+        }
+
+        // 显示反馈信息
+        function showFeedback(message, type) {
+            feedback.textContent = message;
+            feedback.className = `feedback ${type}`;
+            feedback.style.display = 'block';
+
+            setTimeout(() => {
+                feedback.style.display = 'none';
+            }, 1500);
+        }
+
+        // 语音合成函数 - 增强手机兼容性
+        function speakWord(word) {
+            console.log('Speaking word:', word);
+            
+            // 停止之前的语音
+            if ('speechSynthesis' in window) {
+                speechSynthesis.cancel();
+                
+                // 等待一小段时间确保停止
+                setTimeout(() => {
+                    const utterance = new SpeechSynthesisUtterance(word);
+                    utterance.lang = 'en-US';
+                    utterance.rate = 0.8;
+                    utterance.pitch = 1;
+                    utterance.volume = 1;
+                    
+                    // 确保语音播放
+                    utterance.onstart = () => console.log('Speech started');
+                    utterance.onerror = (e) => console.log('Speech error:', e);
+                    
+                    speechSynthesis.speak(utterance);
+                }, 100);
+            } else {
+                console.log('Speech synthesis not supported');
+                // 尝试使用TTS API
+                speakWordWithAPI(word);
+            }
+        }
+
+        // 使用TTS API进行语音合成
+        function speakWordWithAPI(word) {
+            // 这里需要根据您的TTS API文档来实现
+            // 由于您提供的是API密钥，我需要知道具体的API调用方式
+            console.log('TTS API not implemented yet for word:', word);
+        }
+
+        // 停止语音
+        function stopSpeaking() {
+            if ('speechSynthesis' in window) {
+                speechSynthesis.cancel();
+            }
+        }
+
+        // 播放正确音效
+        function playCorrectSound() {
+            // 创建音频上下文
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.frequency.setValueAtTime(523.25, audioContext.currentTime); // C5
+            oscillator.frequency.setValueAtTime(659.25, audioContext.currentTime + 0.1); // E5
+            oscillator.frequency.setValueAtTime(783.99, audioContext.currentTime + 0.2); // G5
+            
+            gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+            
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.3);
+        }
+
+        // 播放错误音效
+        function playIncorrectSound() {
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.frequency.setValueAtTime(200, audioContext.currentTime);
+            oscillator.frequency.exponentialRampToValueAtTime(100, audioContext.currentTime + 0.2);
+            
+            gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.2);
+            
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.2);
+        }
+
+        // 数组洗牌函数
+        function shuffleArray(array) {
+            const shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+
+        // 处理开始按钮点击
+        function handleStartButton() {
+            if (isFlashcardMode) {
+                // 闪卡模式下，开始游戏
+                startGame();
+            } else {
+                // 游戏模式下，开始游戏
+                startRound();
+            }
+        }
+
+        // 拼写输入框键盘事件
+        spellingInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                checkSpelling();
+            }
+        });
+
+        // 初始化游戏容器显示
+        window.addEventListener('load', function() {
+            gameContainer.style.display = 'block';
+        });
+    </script>
+</body>
+</html>
